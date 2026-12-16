@@ -31,7 +31,7 @@
         <StackPanel Grid.Column="1" Grid.Row="1">
             <Label Content="Rénszarvasok kezelése"/>
             <Label Content="Új Rénszarvas"/>
-            <TextBox Text="{Binding NewItem, UpdateSourceTrigger=PropertyChanged}"
+            <TextBox Text="{Binding NewItem, UpdateSourceTrigger=PropertyChanged}"/>
         </StackPanel>
         </Grid>
 </Window>
