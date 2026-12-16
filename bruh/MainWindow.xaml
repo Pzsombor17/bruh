@@ -17,6 +17,21 @@
         </Grid.RowDefinitions>
 
         <Label Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"
-               Content="Mikulás Rénszarvas-nyilvántartója"/>   
-    </Grid>
+               Content="Mikulás Rénszarvas-nyilvántartója"/>
+        <Grid Grid.Row="1" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Label Grid.Row="0" Content="Rénszarvasok"/>
+            <ListBox Grid.Row="1" ItemsSource="{Binding ReindeerList}"/>
+            <Label Grid.Row="2" Content="darab"/>
+        </Grid>
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <Label Content="Rénszarvasok kezelése"/>
+            <Label Content="Új Rénszarvas"/>
+            <TextBox Text="{Binding NewItem, UpdateSourceTrigger=PropertyChanged}"
+        </StackPanel>
+        </Grid>
 </Window>
