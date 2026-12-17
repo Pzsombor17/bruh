@@ -6,6 +6,58 @@
         xmlns:local="clr-namespace:bruh"
         mc:Ignorable="d"
         Title="Mikulás Rénszarvas-nyilvántartója" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Foreground" Value="DarkGreen"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Background" Value="WhiteSmoke"/>
+            <Setter Property="Foreground" Value="DarkSlateGray"/>
+        </Style>
+        <Style TargetType="Separator">
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <Style TargetType="Label" x:Key="title">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="DarkRed"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            
+        </Style>
+        <Style TargetType="Label" x:Key="subtitle">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style TargetType="Button" x:Key="red">
+            <Setter Property="Background" Value="DarkRed"/>
+        </Style>
+        <Style TargetType="Button" x:Key="green">
+            <Setter Property="Background" Value="DarkGreen"/>
+        </Style>
+        <Style TargetType="Button" x:Key="orange">
+            <Setter Property="Background" Value="DarkOrange"/>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -25,13 +77,17 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Content="Rénszarvasok"/>
-            <ListBox Grid.Row="1" ItemsSource="{Binding ReindeerList}"/>
+            <ListBox Grid.Row="1" ItemsSource="{Binding ReindeerList}" SelectedItem="{Binding SelectedItem}" SelectionMode="Single"/>
             <Label Grid.Row="2" Content="darab"/>
         </Grid>
         <StackPanel Grid.Column="1" Grid.Row="1">
             <Label Content="Rénszarvasok kezelése"/>
             <Label Content="Új Rénszarvas"/>
             <TextBox Text="{Binding NewItem, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Content="Hozzáadás" Command="{Binding AddCommand}"/>
+            <Separator/>
+            <Button Content="Rénszarvas Törlés" Command="{Binding RemoveCommand}"/>
+            <Button Content="Minden törlés" Command="{Binding ClearCommand}"/>
         </StackPanel>
         </Grid>
 </Window>
